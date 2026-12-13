@@ -2,9 +2,52 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <title>Rock Paper Scissors</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rock paper scissors</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;800&amp;display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script src="game.js" defer></script>
+    <script src="script.js" defer></script>
   </head>
   <body>
-    <script src="script.js"></script>
+    <main class="rps">
+      <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <symbol id="rock" viewBox="0 0 120 120"><path d="M14 78l12-42 34-20 34 10 16 36-8 34-36 12-38-4z" fill="#8d928f"></path><path d="M26 36l34-20 34 10-22 22z" fill="#b5bab6"></path><path d="M72 48l22-22 16 36-8 34-24-14z" fill="#6f7572"></path></symbol>
+        <symbol id="paper" viewBox="0 0 120 120"><path d="M22 8h58l20 20v84H22z" fill="#fff"></path><path d="M80 8v20h20z" fill="#cfd8dc"></path><path d="M34 44h54M34 58h54M34 72h54M34 86h54M34 100h54" stroke="#8ab6cf" stroke-width="3"></path><path d="M44 8v104" stroke="#d9705f" stroke-width="2"></path></symbol>
+        <symbol id="scissors" viewBox="0 0 120 120"><path d="M30 6l10 2 34 66-12 8z" fill="#c9ced0"></path><path d="M90 6l-10 2-34 66 12 8z" fill="#a9b0b3"></path><circle cx="60" cy="62" r="4" fill="#25211a"></circle><ellipse cx="36" cy="94" rx="16" ry="18" fill="none" stroke="#d2352b" stroke-width="10"></ellipse><ellipse cx="84" cy="94" rx="16" ry="18" fill="none" stroke="#d2352b" stroke-width="10"></ellipse></symbol>
+      </svg>
+      <h1>Rock paper scissors</h1>
+      <div class="table">
+        <section class="side" id="human">
+          <h2>You <span class="sr"></span></h2>
+          <svg class="tally" viewBox="0 0 80 48" aria-hidden="true"></svg>
+          <svg class="played" aria-hidden="true"><use></use></svg>
+        </section>
+        <div class="result" aria-live="polite">
+          <strong id="result"></strong>
+          <span id="detail"></span>
+        </div>
+        <section class="side" id="computer">
+          <h2>Computer <span class="sr"></span></h2>
+          <svg class="tally" viewBox="0 0 80 48" aria-hidden="true"></svg>
+          <svg class="played" aria-hidden="true"><use></use></svg>
+        </section>
+      </div>
+      <div class="choices" id="choices">
+        <button class="pick" type="button" value="rock">
+          <svg aria-hidden="true"><use href="#rock"></use></svg>
+          Rock
+        </button>
+        <button class="pick" type="button" value="paper">
+          <svg aria-hidden="true"><use href="#paper"></use></svg>
+          Paper
+        </button>
+        <button class="pick" type="button" value="scissors">
+          <svg aria-hidden="true"><use href="#scissors"></use></svg>
+          Scissors
+        </button>
+        <button class="again" id="again" type="button" hidden>Play again</button>
+      </div>
+    </main>
   </body>
 </html>
