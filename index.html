@@ -19,17 +19,19 @@
       <h1>Rock paper scissors</h1>
       <div class="table">
         <section class="side" id="human">
-          <h2>You <span class="sr"></span></h2>
-          <svg class="tally" viewBox="0 0 80 48" aria-hidden="true"></svg>
+          <h2>You <span class="score">0</span></h2>
+          <svg class="tally" viewBox="0 0 80 48" aria-hidden="true"><path d="M12 6v36"></path><path d="M30 6v36"></path><path d="M48 6v36"></path><path d="M66 6v36"></path><path d="M2 38L78 10"></path></svg>
           <svg class="played" aria-hidden="true"><use></use></svg>
         </section>
-        <div class="result" aria-live="polite">
+        <div class="result" role="status">
+          <span class="sr" id="round"></span>
           <strong id="result"></strong>
           <span id="detail"></span>
+          <span class="sr" id="standing"></span>
         </div>
         <section class="side" id="computer">
-          <h2>Computer <span class="sr"></span></h2>
-          <svg class="tally" viewBox="0 0 80 48" aria-hidden="true"></svg>
+          <h2>Computer <span class="score">0</span></h2>
+          <svg class="tally" viewBox="0 0 80 48" aria-hidden="true"><path d="M12 6v36"></path><path d="M30 6v36"></path><path d="M48 6v36"></path><path d="M66 6v36"></path><path d="M2 38L78 10"></path></svg>
           <svg class="played" aria-hidden="true"><use></use></svg>
         </section>
       </div>

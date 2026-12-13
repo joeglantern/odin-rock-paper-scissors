@@ -1,14 +1,15 @@
 const VERBS = { rock: "blunts", paper: "covers", scissors: "cut" };
-const TALLY_MARKS = ["M12 6v36", "M30 6v36", "M48 6v36", "M66 6v36", "M2 38L78 10"];
-const SVG = "http://www.w3.org/2000/svg";
 
 const heading = document.querySelector("#result");
 const detail = document.querySelector("#detail");
+const roundLabel = document.querySelector("#round");
+const standing = document.querySelector("#standing");
 const choices = document.querySelector("#choices");
 const picks = [...choices.querySelectorAll(".pick")];
 const again = document.querySelector("#again");
 
 let score = game.newScore();
+let round = 0;
 
 const capitalise = (word) => word[0].toUpperCase() + word.slice(1);
 const describeWin = (winner, loser) => `${capitalise(winner)} ${VERBS[winner]} ${loser}`;
@@ -16,13 +17,8 @@ const describeWin = (winner, loser) => `${capitalise(winner)} ${VERBS[winner]} $
 function showSide(side, choice, points) {
   const section = document.querySelector(`#${side}`);
   const played = section.querySelector(".played");
-  const marks = TALLY_MARKS.slice(0, points).map((shape) => {
-    const mark = document.createElementNS(SVG, "path");
-    mark.setAttribute("d", shape);
-    return mark;
-  });
-  section.querySelector(".tally").replaceChildren(...marks);
-  section.querySelector(".sr").textContent = points ? `${points} ${points === 1 ? "point" : "points"}` : "";
+  section.querySelector(".score").textContent = points;
+  section.querySelectorAll(".tally path").forEach((mark, index) => mark.classList.toggle("scored", index < points));
   played.firstElementChild.setAttribute("href", choice ? `#${choice}` : "");
   if (choice && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const from = side === "human" ? -60 : 60;
@@ -33,21 +29,25 @@ function showSide(side, choice, points) {
 function show(title, text, human, computer) {
   heading.textContent = title;
   detail.textContent = text;
+  // Two draws in a row look the same, so the hidden round number makes each one a new announcement.
+  roundLabel.textContent = round ? `Round ${round}.` : "";
+  standing.textContent = round ? `You ${score.human}, computer ${score.computer}.` : "";
   showSide("human", human, score.human);
   showSide("computer", computer, score.computer);
 }
 
 function play(human) {
   const computer = game.getComputerChoice();
-  const round = game.playRound(score, human, computer);
-  score = round.score;
-  if (!round.winner) {
+  const outcome = game.playRound(score, human, computer);
+  score = outcome.score;
+  round += 1;
+  if (!outcome.winner) {
     show("Draw", `You both chose ${human}`, human, computer);
     return;
   }
-  const humanWon = round.winner === "human";
+  const humanWon = outcome.winner === "human";
   const story = humanWon ? describeWin(human, computer) : describeWin(computer, human);
-  if (round.gameOver) {
+  if (outcome.gameOver) {
     show(humanWon ? "You win the game" : "Computer wins the game", story, human, computer);
     endGame();
   } else {
@@ -68,6 +68,7 @@ function endGame() {
 
 function startGame() {
   score = game.newScore();
+  round = 0;
   for (const pick of picks) pick.hidden = false;
   again.hidden = true;
   show("Pick one to start", `First to ${game.WINNING_SCORE} points wins`, null, null);

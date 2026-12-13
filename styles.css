@@ -1,17 +1,19 @@
 html { overscroll-behavior: none; }
 body { margin: 0; }
-.rps { --ink: #25211a; --ground: #ffdf6b; --key: #f8cc3e; font-family: "Rubik", "Trebuchet MS", sans-serif; color: var(--ink); background: var(--ground); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 16px; padding: clamp(16px, 4vh, 36px) 16px; box-sizing: border-box; }
+.rps { --ink: #25211a; --ground: #ffdf6b; --key: #f8cc3e; font-family: "Rubik", "Trebuchet MS", sans-serif; color: var(--ink); background: var(--ground); min-height: 100vh; overflow-x: clip; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 16px; padding: clamp(16px, 4vh, 36px) 16px; box-sizing: border-box; }
 .rps *, .rps *::before { box-sizing: border-box; }
-.rps h1, .rps h2, .rps p { margin: 0; }
+.rps h1, .rps h2 { margin: 0; }
 .rps h1 { font-size: 22px; font-weight: 600; }
 .rps .table { width: 100%; max-width: 960px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .rps .side { flex: 1 1 130px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.rps .side h2 { font-size: 20px; font-weight: 500; }
-.rps .tally { width: 92px; height: 48px; fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+.rps .side h2 { display: flex; align-items: baseline; gap: 10px; font-size: 20px; font-weight: 500; }
+.rps .score { font-size: 44px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.rps .tally { width: 92px; height: 48px; fill: none; stroke: #dfb63a; stroke-width: 6; stroke-linecap: round; }
+.rps .tally .scored { stroke: var(--ink); }
 .rps .played { width: clamp(96px, min(30vh, 34vw), 220px); height: clamp(96px, min(30vh, 34vw), 220px); }
 .rps .result { flex: 1 1 300px; min-height: 176px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
 .rps .result strong { font-size: 40px; font-weight: 800; line-height: 1.1; text-wrap: balance; }
-.rps .result span { font-size: 20px; }
+.rps #detail { font-size: 20px; }
 .rps .choices { display: flex; align-items: center; justify-content: center; min-height: calc(clamp(64px, 14vh, 104px) + 60px); gap: 16px; width: 100%; max-width: 620px; }
 .rps .choices .pick { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 8px 14px; border: 0; border-radius: 16px; background: var(--key); color: inherit; font: inherit; font-size: 20px; font-weight: 600; cursor: pointer; transition: transform 140ms ease-out; }
 .rps .choices svg { width: clamp(64px, 14vh, 104px); height: clamp(64px, 14vh, 104px); }
@@ -22,3 +24,4 @@ body { margin: 0; }
 .rps .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 640px) { .rps .side { flex-basis: 0; min-width: 0; } .rps .result { order: 3; flex-basis: 100%; min-height: 112px; } .rps .result strong { font-size: 32px; } .rps .choices { gap: 10px; } .rps .choices .pick { font-size: 18px; } }
 .rps [hidden] { display: none !important; }
+@media (max-height: 600px) { .rps { gap: 8px; padding-top: 12px; padding-bottom: 12px; } }
