@@ -25,3 +25,6 @@ body { margin: 0; }
 @media (max-width: 640px) { .rps .side { flex-basis: 0; min-width: 0; } .rps .result { order: 3; flex-basis: 100%; min-height: 112px; } .rps .result strong { font-size: 32px; } .rps .choices { gap: 10px; } .rps .choices .pick { font-size: 18px; } }
 .rps [hidden] { display: none !important; }
 @media (max-height: 600px) { .rps { gap: 8px; padding-top: 12px; padding-bottom: 12px; } }
+
+/* Less motion: the hands stay still and only change colour. */
+@media (prefers-reduced-motion: reduce) { .rps .choices .pick { transition: none; } .rps .choices .pick:hover { transform: none; } .rps .choices .pick:active { transform: none; background: #e3ad12; } }
